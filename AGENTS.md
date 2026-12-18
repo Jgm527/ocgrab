@@ -45,6 +45,7 @@ Pide los datos que falten **de uno en uno** y no inventes ninguno:
 Si el usuario indica que no se pueden abrir conexiones nuevas y solo dispone de la sesión SSH ya abierta:
 
 - No intentes usar `ocgrab`: abre conexiones nuevas y OpenSSH de Windows no multiplexa.
+- Copia antes `remote-export.sh` al home del VPS mientras haya conexión: `scp .\remote-export.sh vps:~/remote-export.sh`.
 - Usa la ruta in-session: suspender el TUI (`Ctrl+Z`); si no vuelve el prompt, cerrar con `Ctrl+X Q` y relanzar luego con `opencode -c`; si el terminal sigue en pantalla alternativa, `tput rmcup`; ejecutar `remote-export.sh`; copiar con `Ctrl+Shift+A`. Si el usuario quiere el archivo automatico en el host, `ocwatch.ps1` en otra PowerShell guarda lo copiado.
 - Si la red está cortada, la conexión existente tampoco funciona; no prometas que seguirá viva.
 

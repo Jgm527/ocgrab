@@ -166,7 +166,13 @@ Si lo que está bloqueado es crear conexiones nuevas pero la sesión actual sigu
 4. En VS Code pulsa `Ctrl+Shift+A`: selecciona todo el buffer (hasta 10000 líneas) y, con `copyOnSelection` activo, se copia solo.
 5. Vuelve al TUI con `fg` (o con `opencode -c` si lo cerraste).
 
-`remote-export.sh` requiere `opencode` y `jq` en el VPS. Si no puedes subir el script, ejecuta directamente:
+`remote-export.sh` requiere `opencode` y `jq` en el VPS. Súbelo al home **mientras tengas conexión** (el `scp` abre una conexión nueva):
+
+```powershell
+scp .\remote-export.sh vps:~/remote-export.sh
+```
+
+Si no puedes subir el script, ejecuta directamente:
 
 ```bash
 id=$(opencode session list | awk 'NF{print $1; exit}')
