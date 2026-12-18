@@ -70,8 +70,11 @@ cd "$env:USERPROFILE\Desktop\ocgrab"
 
 Rutas típicas del perfil:
 
-- Windows PowerShell 5.1: `C:\Users\<usuario>\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
-- PowerShell 7: `C:\Users\<usuario>\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
+- Consulta siempre la ruta real con `$PROFILE`; no la hardcodees.
+- Windows PowerShell 5.1: `%USERPROFILE%\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
+- PowerShell 7: `%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
+
+Los scripts no llevan rutas fijas: usan `$env:USERPROFILE`, `$PROFILE` y `$HOME` del equipo donde se instalan.
 
 Comprueba la política de ejecución con `Get-ExecutionPolicy`. Con `RemoteSigned` o `Unrestricted` el perfil carga. Si está en `Restricted`, pide confirmación al usuario antes de proponer:
 

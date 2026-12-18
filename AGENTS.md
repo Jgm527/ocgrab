@@ -22,7 +22,7 @@ Pide los datos que falten **de uno en uno** y no inventes ninguno:
 ## Pasos
 
 1. Crea el alias `vps` en `~/.ssh/config` (`HostName` y `User`).
-2. Si el usuario acepta la clave, genera `ed25519` y dale el comando exacto para instalar la pública en el VPS. Ese comando lo ejecuta él: pide su contraseña una vez y no la guardes ni la pidas tú.
+2. Si el usuario acepta la clave, genera `ed25519` en `$env:USERPROFILE\.ssh` y dale el comando exacto para instalar la pública en el VPS. Ese comando lo ejecuta él: pide su contraseña una vez y no la guardes ni la pidas tú. **Espera a que confirme que ya está instalada** antes de continuar.
 3. Verifica la conexión no interactiva: `ssh -o BatchMode=yes vps "hostname"`.
 4. En el VPS, solo lectura: `opencode --version`, `opencode export --help`, `opencode session export --help` y `opencode session list`. No modifiques su configuración.
 5. Instala la función: `.\install.ps1` (o copia `ocgrab.ps1` al final del perfil, con copia de seguridad).
@@ -31,6 +31,8 @@ Pide los datos que falten **de uno en uno** y no inventes ninguno:
 ## Reglas
 
 - No guardes contraseñas en archivos ni en la función.
+- Usa siempre `$env:USERPROFILE`, `$HOME` y `$PROFILE` del equipo donde se instala; no asumas rutas, usuarios ni alias de otra máquina.
+- La única acción manual del usuario es mover la clave SSH pública al VPS: indícala cuando haga falta y espera su confirmación.
 - No pidas permisos de administrador; no instales software sin aprobación.
 - No toques el VPS más allá de leer/exportar sesiones.
 - No uses combinaciones con `Ctrl+Alt`.
