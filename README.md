@@ -221,3 +221,7 @@ ocgrab/
 - Asume el alias SSH `vps` y que opencode corre en `~` del VPS.
 - Depende de la API del servidor de opencode; si cambia entre versiones, consulta `/openapi.json`.
 - El JSON de la API viaja por SSH, pero no se guarda: se parsea al vuelo y solo persiste el texto.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
